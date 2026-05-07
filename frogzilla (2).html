@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FROGZILLA – $FROGZ | The Meme That Destroys The Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Oxanium:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon: #7fff00;
+    --neon2: #39ff14;
+    --purple: #9b59b6;
+    --dark: #050a02;
+    --dark2: #0a1505;
+    --card: #0d1f07;
+    --border: #2a5c10;
+    --glow: 0 0 20px #7fff0088, 0 0 60px #7fff0033;
+    --glow-strong: 0 0 30px #7fff00cc, 0 0 80px #7fff0066;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--dark);
+    color: #fff;
+    font-family: 'Oxanium', sans-serif;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 20% -10%, #1a4a0022 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 110%, #2d006622 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(127,255,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(127,255,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%;
+    background: rgba(5,10,2,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bangers', cursive;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--neon);
+    text-shadow: var(--glow);
+  }
+  .nav-links { display: flex; gap: 30px; }
+  .nav-links a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--neon); text-shadow: var(--glow); }
+  #hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 5% 60px;
+    overflow: hidden;
+  }
+  .hero-inner { max-width: 900px; }
+  .badge {
+    display: inline-block;
+    background: rgba(127,255,0,0.1);
+    border: 1px solid var(--neon);
+    color: var(--neon);
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    padding: 6px 20px;
+    border-radius: 999px;
+    margin-bottom: 30px;
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%,100% { box-shadow: 0 0 10px #7fff0044; }
+    50% { box-shadow: 0 0 25px #7fff0099, 0 0 50px #7fff0033; }
+  }
+  .coin-wrap {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto 40px;
+  }
+  .coin-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #7fff0033 0%, transparent 70%);
+    animation: rotate-glow 4s linear infinite;
+  }
+  @keyframes rotate-glow {
+    from { transform: rotate(0deg) scale(1); opacity: 0.7; }
+    50% { transform: rotate(180deg) scale(1.1); opacity: 1; }
+    to { transform: rotate(360deg) scale(1); opacity: 0.7; }
+  }
+  .coin-img {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 30px #7fff0088) drop-shadow(0 0 60px #7fff0044);
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+  }
+  .hero-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    color: var(--neon);
+    text-shadow: 0 0 40px #7fff00aa, 0 0 100px #7fff0055;
+    animation: title-flicker 5s ease-in-out infinite;
+  }
+  @keyframes title-flicker {
+    0%,95%,100% { opacity: 1; }
+    96% { opacity: 0.8; }
+    97% { opacity: 1; }
+    98% { opacity: 0.85; }
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: #7fff00bb;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin: 10px 0 30px;
+  }
+  .hero-tagline {
+    font-size: 1rem;
+    color: #888;
+    letter-spacing: 2px;
+    margin-bottom: 50px;
+  }
+  .hero-tagline span { color: var(--purple); }
+  .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 36px;
+    border-radius: 8px;
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--neon);
+    border: 2px solid var(--neon);
+  }
+  .btn-outline:hover {
+    background: rgba(127,255,0,0.1);
+    box-shadow: var(--glow);
+    transform: translateY(-3px);
+  }
+  .btn-tg {
+    background: transparent;
+    color: #29a8e0;
+    border: 2px solid #29a8e0;
+  }
+  .btn-tg:hover {
+    background: rgba(41,168,224,0.1);
+    box-shadow: 0 0 20px #29a8e066;
+    transform: translateY(-3px);
+  }
+  .btn-tw {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #555;
+  }
+  .btn-tw:hover {
+    background: rgba(255,255,255,0.05);
+    border-color: #fff;
+    transform: translateY(-3px);
+  }
+  .ticker-wrap {
+    position: relative;
+    z-index: 1;
+    background: rgba(127,255,0,0.08);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 12px 0;
+  }
+  .ticker {
+    display: flex;
+    gap: 60px;
+    width: max-content;
+    animation: scroll-ticker 22s linear infinite;
+  }
+  .ticker span {
+    white-space: nowrap;
+    font-family: 'Bangers', cursive;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    color: var(--neon);
+  }
+  @keyframes scroll-ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  #stats {
+    position: relative;
+    z-index: 1;
+    padding: 80px 5%;
+    text-align: center;
+  }
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 5px;
+    color: var(--neon);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    letter-spacing: 3px;
+    color: #fff;
+    margin-bottom: 60px;
+    text-shadow: 0 0 20px #ffffff44;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px 24px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--neon), var(--purple), var(--neon));
+    background-size: 200%;
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer {
+    from { background-position: 0%; }
+    to { background-position: 200%; }
+  }
+  .stat-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--neon);
+    box-shadow: 0 0 30px #7fff0022;
+  }
+  .stat-icon { font-size: 2rem; margin-bottom: 12px; }
+  .stat-value {
+    font-family: 'Bangers', cursive;
+    font-size: 2.8rem;
+    color: var(--neon);
+    text-shadow: var(--glow);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: #666;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  #about {
+    position: relative;
+    z-index: 1;
+    padding: 80px 5%;
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .about-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  @media (max-width: 768px) {
+    .about-inner { grid-template-columns: 1fr; }
+    .about-img-wrap { order: -1; text-align: center; }
+    .nav-links { display: none; }
+  }
+  .about-text .section-title { margin-bottom: 24px; text-align: left; }
+  .about-desc {
+    color: #999;
+    line-height: 1.8;
+    font-size: 1rem;
+    margin-bottom: 30px;
+  }
+  .vibes-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .vibes-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #bbb;
+    font-size: 0.9rem;
+  }
+  .vibes-list li::before { content: '⚡'; font-size: 1.2rem; }
+  .vibes-list li strong { color: var(--neon); }
+  .about-img-wrap { text-align: center; }
+  .about-img {
+    width: min(360px, 100%);
+    border-radius: 50%;
+    filter: drop-shadow(0 0 40px #7fff0066);
+    animation: float 4s ease-in-out infinite;
+  }
+  #tokenomics {
+    position: relative;
+    z-index: 1;
+    padding: 80px 5%;
+    text-align: center;
+  }
+  .token-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .token-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 28px;
+    text-align: left;
+    transition: all 0.3s;
+  }
+  .token-card:hover {
+    border-color: var(--neon);
+    box-shadow: 0 0 25px #7fff0020;
+    transform: translateY(-4px);
+  }
+  .token-card-icon { font-size: 2rem; margin-bottom: 16px; }
+  .token-card-label {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    color: #666;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .token-card-value {
+    font-family: 'Bangers', cursive;
+    font-size: 1.8rem;
+    color: var(--neon);
+    letter-spacing: 2px;
+  }
+  .token-card-desc {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 8px;
+    line-height: 1.6;
+  }
+  #community {
+    position: relative;
+    z-index: 1;
+    padding: 80px 5%;
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .social-cards {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 50px;
+  }
+  .social-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 40px;
+    text-decoration: none;
+    transition: all 0.3s;
+    min-width: 260px;
+  }
+  .social-card.tg:hover {
+    border-color: #29a8e0;
+    box-shadow: 0 0 30px #29a8e033;
+    transform: translateY(-4px);
+  }
+  .social-card.tw:hover {
+    border-color: #fff;
+    box-shadow: 0 0 30px #ffffff22;
+    transform: translateY(-4px);
+  }
+  .social-icon { font-size: 2.5rem; }
+  .social-info { text-align: left; }
+  .social-name {
+    font-family: 'Bangers', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: #fff;
+  }
+  .social-handle { font-size: 0.8rem; color: #666; }
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 5%;
+    border-top: 1px solid var(--border);
+    color: #444;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+  }
+  .footer-logo {
+    font-family: 'Bangers', cursive;
+    font-size: 1.8rem;
+    color: var(--neon);
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    text-shadow: var(--glow);
+  }
+  footer p { margin: 6px 0; }
+  .disclaimer {
+    margin-top: 16px;
+    color: #333;
+    font-size: 0.7rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .lightning { position: fixed; pointer-events: none; z-index: 0; width: 100%; height: 100%; top: 0; left: 0; overflow: hidden; }
+  .spark {
+    position: absolute;
+    width: 2px;
+    border-radius: 999px;
+    background: var(--neon);
+    opacity: 0;
+    animation: spark-fall var(--dur) linear var(--delay) infinite;
+  }
+  @keyframes spark-fall {
+    0% { transform: translateY(-100px) scaleY(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(110vh) scaleY(1); opacity: 0; }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="lightning" id="lightning"></div>
+
+<nav>
+  <div class="nav-logo">🐸 FROGZILLA</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#ca">CA</a>
+    <a href="#community">Community</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-inner">
+    <div class="badge">🔥 THE MEME THAT DESTROYS THE MARKET</div>
+    <div class="coin-wrap">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camponotus_flavomarginatus_ant.jpg/320px-Camponotus_flavomarginatus_ant.jpg" alt="placeholder" class="coin-img" id="coinImg" style="display:none">
+      <canvas id="coinCanvas" width="280" height="280" style="border-radius:50%; position:relative; z-index:2; filter: drop-shadow(0 0 30px #7fff0088); animation: float 3s ease-in-out infinite;"></canvas>
+    </div>
+    <div class="hero-title">$FROGZ</div>
+    <div class="hero-sub">Frogzilla Has Arrived</div>
+    <p class="hero-tagline">No Utility. Just Vibes. <span>Just Pump.</span></p>
+    <div class="btn-group">
+      <a href="https://t.me/FROGZILLAofficial2" target="_blank" class="btn btn-tg">✈️ Telegram</a>
+      <a href="https://x.com/frogzilla29" target="_blank" class="btn btn-tw">𝕏 Twitter</a>
+      <a href="#tokenomics" class="btn btn-outline">📊 Tokenomics</a>
+    </div>
+  </div>
+</section>
+
+<!-- CA SECTION -->
+<section id="ca-section" style="position:relative;z-index:1;padding:40px 5%;text-align:center;background:rgba(127,255,0,0.04);border-top:1px solid #2a5c10;border-bottom:1px solid #2a5c10;">
+  <div class="section-label">CONTRACT ADDRESS</div>
+  <p style="color:#555;font-size:0.8rem;letter-spacing:2px;margin-bottom:20px;">LAUNCHING SOON — CA AKAN DIUMUMKAN SAAT LISTING</p>
+  <div id="ca-box" style="display:inline-flex;align-items:center;gap:16px;background:#0d1f07;border:1px dashed #2a5c10;border-radius:12px;padding:18px 32px;flex-wrap:wrap;justify-content:center;">
+    <span id="ca-address" style="font-family:'Oxanium',sans-serif;font-size:1rem;color:#444;letter-spacing:2px;word-break:break-all;">
+      <!-- GANTI TEKS DI BAWAH INI DENGAN CA ASLI SETELAH LISTING -->
+      TBA — TO BE ANNOUNCED
+    </span>
+    <button onclick="copyCA()" style="background:transparent;border:1px solid #2a5c10;color:#7fff00;padding:8px 20px;border-radius:8px;font-family:'Oxanium',sans-serif;font-size:0.75rem;letter-spacing:2px;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.background='rgba(127,255,0,0.1)'" onmouseout="this.style.background='transparent'" id="copyBtn">
+      📋 COPY
+    </button>
+  </div>
+  <p style="color:#333;font-size:0.7rem;margin-top:14px;letter-spacing:1px;">⚠️ Selalu verifikasi CA resmi dari channel Telegram & Twitter kami</p>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker"></div>
+</div>
+
+<section id="stats">
+  <div class="reveal">
+    <div class="section-label">LIVE STATS</div>
+    <div class="section-title">BY THE NUMBERS</div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card reveal">
+      <div class="stat-icon">🐸</div>
+      <div class="stat-value">6.34M</div>
+      <div class="stat-label">Total Supply</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-value">0%</div>
+      <div class="stat-label">Tax</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-icon">🔒</div>
+      <div class="stat-value">100%</div>
+      <div class="stat-label">Liquidity Locked</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-value">∞</div>
+      <div class="stat-label">Vibes</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text reveal">
+      <div class="section-label">WHAT IS FROGZILLA</div>
+      <div class="section-title">THE KING OF MEMES</div>
+      <p class="about-desc">
+        Frogzilla bukan sekadar frog. Dia adalah monster pasar yang bangun dari bawah laut, memakai hoodie keren, dan siap menghancurkan semua resistance level. $FROGZ adalah memecoin murni — tanpa whitepaper palsu, tanpa roadmap tipu-tipu. Cuma pump, vibes, dan komunitas yang SOLID.
+      </p>
+      <ul class="vibes-list">
+        <li><strong>Pure Meme Energy</strong> — tidak ada BS utility token</li>
+        <li><strong>Community First</strong> — kami adalah gerakan, bukan produk</li>
+        <li><strong>Godzilla meets Frog</strong> — kombinasi paling gila di crypto</li>
+        <li><strong>Zero Tax</strong> — beli dan jual bebas kapan saja</li>
+      </ul>
+    </div>
+    <div class="about-img-wrap reveal">
+      <canvas id="aboutCanvas" width="360" height="360" style="border-radius:50%; filter: drop-shadow(0 0 40px #7fff0066); animation: float 4s ease-in-out infinite; max-width:100%;"></canvas>
+    </div>
+  </div>
+</section>
+
+<section id="tokenomics">
+  <div class="reveal">
+    <div class="section-label">TOKENOMICS</div>
+    <div class="section-title">DISTRIBUSI $FROGZ</div>
+  </div>
+  <div class="token-grid">
+    <div class="token-card reveal">
+      <div class="token-card-icon">💎</div>
+      <div class="token-card-label">Total Supply</div>
+      <div class="token-card-value">6,340,000</div>
+      <div class="token-card-desc">Supply tetap dan terkunci. Tidak ada mint tambahan selamanya.</div>
+    </div>
+    <div class="token-card reveal">
+      <div class="token-card-icon">🌊</div>
+      <div class="token-card-label">Liquidity</div>
+      <div class="token-card-value">100%</div>
+      <div class="token-card-desc">Seluruh likuiditas dikunci dan dapat diverifikasi secara on-chain.</div>
+    </div>
+    <div class="token-card reveal">
+      <div class="token-card-icon">🎯</div>
+      <div class="token-card-label">Buy / Sell Tax</div>
+      <div class="token-card-value">0% / 0%</div>
+      <div class="token-card-desc">Tidak ada pajak. Tidak ada jebakan. Murni trading bebas.</div>
+    </div>
+    <div class="token-card reveal">
+      <div class="token-card-icon">🏗️</div>
+      <div class="token-card-label">Dev Wallet</div>
+      <div class="token-card-value">0%</div>
+      <div class="token-card-desc">Developer tidak pegang token tersembunyi. Semua transparan.</div>
+    </div>
+  </div>
+</section>
+
+<section id="ca" style="position:relative;z-index:1;padding:80px 5%;text-align:center;">
+  <div class="reveal">
+    <div class="section-label">CONTRACT ADDRESS</div>
+    <div class="section-title">CA $FROGZ</div>
+    <p style="color:#666;max-width:520px;margin:0 auto 40px;line-height:1.7;">
+      Contract Address akan segera dirilis. Pantau terus channel resmi kami agar tidak ketinggalan launch!
+    </p>
+    <div style="
+      display:inline-flex;
+      align-items:center;
+      gap:16px;
+      background:#0d1f07;
+      border:2px dashed #2a5c10;
+      border-radius:14px;
+      padding:22px 36px;
+      max-width:600px;
+      width:100%;
+      justify-content:center;
+      animation: pulse-glow 2s ease-in-out infinite;
+      flex-wrap:wrap;
+    ">
+      <span style="font-size:1.6rem;">🔒</span>
+      <div style="text-align:left;">
+        <div style="font-size:0.7rem;letter-spacing:3px;color:#666;text-transform:uppercase;margin-bottom:4px;">Contract Address</div>
+        <div style="font-family:'Bangers',cursive;font-size:1.6rem;color:#7fff00;letter-spacing:3px;text-shadow:0 0 20px #7fff0088;">
+          COMING SOON
+        </div>
+        <div style="font-size:0.75rem;color:#444;margin-top:4px;">Ikuti Telegram & Twitter untuk update terbaru</div>
+      </div>
+    </div>
+    <div style="margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="https://t.me/FROGZILLAofficial2" target="_blank" class="btn btn-tg" style="font-size:0.8rem;padding:10px 24px;">✈️ Notif di Telegram</a>
+      <a href="https://x.com/frogzilla29" target="_blank" class="btn btn-tw" style="font-size:0.8rem;padding:10px 24px;">𝕏 Follow Twitter</a>
+    </div>
+  </div>
+</section>
+
+<section id="community">
+  <div class="reveal">
+    <div class="section-label">JOIN THE ARMY</div>
+    <div class="section-title">BERGABUNG SEKARANG</div>
+    <p style="color:#666; max-width:500px; margin:0 auto; line-height:1.7;">
+      Frogzilla Army terus berkembang. Bergabunglah dengan komunitas holder yang percaya pada kekuatan meme terbesar di jagat raya.
+    </p>
+  </div>
+  <div class="social-cards">
+    <a href="https://t.me/FROGZILLAofficial2" target="_blank" class="social-card tg reveal">
+      <div class="social-icon">✈️</div>
+      <div class="social-info">
+        <div class="social-name">TELEGRAM</div>
+        <div class="social-handle">@FROGZILLAofficial2</div>
+      </div>
+    </a>
+    <a href="https://x.com/frogzilla29" target="_blank" class="social-card tw reveal">
+      <div class="social-icon">𝕏</div>
+      <div class="social-info">
+        <div class="social-name">TWITTER / X</div>
+        <div class="social-handle">@frogzilla29</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">🐸 FROGZILLA</div>
+  <p>$FROGZ — The Meme That Destroys The Market</p>
+  <p>Supply: 6,340,000 | Tax: 0% | Zero Dev Wallet</p>
+  <p class="disclaimer">
+    DISCLAIMER: $FROGZ adalah memecoin untuk hiburan semata. Bukan saran investasi. Selalu lakukan riset sendiri (DYOR). Crypto berisiko tinggi.
+  </p>
+</footer>
+
+<script>
+// ─── COPY CA ───
+function copyCA() {
+  const ca = document.getElementById('ca-address').innerText.trim();
+  if (ca === 'TBA — TO BE ANNOUNCED') {
+    const btn = document.getElementById('copyBtn');
+    btn.innerText = '⏳ BELUM LIVE';
+    setTimeout(() => btn.innerText = '📋 COPY', 2000);
+    return;
+  }
+  navigator.clipboard.writeText(ca).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.innerText = '✅ COPIED!';
+    setTimeout(() => btn.innerText = '📋 COPY', 2000);
+  });
+}
+
+// ─── DRAW COIN ON CANVAS (from embedded base64-like data URL approach) ───
+// Since the image is local, we use an img element and draw it
+function drawOnCanvas(imgSrc, canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = function() {
+    const size = canvas.width;
+    ctx.clearRect(0, 0, size, size);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(size/2, size/2, size/2, 0, Math.PI*2);
+    ctx.closePath();
+    ctx.clip();
+    ctx.drawImage(img, 0, 0, size, size);
+    ctx.restore();
+  };
+  img.onerror = function() {
+    // Fallback: draw a styled placeholder
+    const size = canvas.width;
+    ctx.clearRect(0,0,size,size);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(size/2,size/2,size/2,0,Math.PI*2);
+    ctx.closePath();
+    ctx.clip();
+    ctx.fillStyle = '#0d1f07';
+    ctx.fill();
+    ctx.font = `bold ${size*0.25}px Bangers, cursive`;
+    ctx.fillStyle = '#7fff00';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🐸', size/2, size/2);
+    ctx.restore();
+  };
+  img.src = imgSrc;
+}
+
+// Try to load the uploaded image
+const imgSrc = 'ChatGPT_Image_May_6__2026__03_03_31_PM.png';
+drawOnCanvas(imgSrc, 'coinCanvas');
+drawOnCanvas(imgSrc, 'aboutCanvas');
+
+// ─── LIGHTNING SPARKS ───
+const lightning = document.getElementById('lightning');
+for (let i = 0; i < 18; i++) {
+  const s = document.createElement('div');
+  s.className = 'spark';
+  const h = 30 + Math.random() * 120;
+  s.style.cssText = `left:${Math.random()*100}%;height:${h}px;--dur:${3+Math.random()*5}s;--delay:${Math.random()*6}s;`;
+  lightning.appendChild(s);
+}
+
+// ─── TICKER ───
+const tickerItems = [
+  '$FROGZ', '🐸 FROGZILLA', 'THE MEME THAT DESTROYS THE MARKET',
+  'NO UTILITY', 'JUST VIBES', 'JUST PUMP', '6.34M SUPPLY',
+  'ZERO TAX', 'COMMUNITY DRIVEN', '⚡ FROGZILLA ARMY ⚡'
+];
+const ticker = document.getElementById('ticker');
+const doubled = [...tickerItems,...tickerItems];
+ticker.innerHTML = doubled.map(i=>`<span>${i}</span>`).join('');
+
+// ─── SCROLL REVEAL ───
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'), i*80);
+  });
+},{threshold:0.1});
+reveals.forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
